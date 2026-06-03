@@ -5,7 +5,8 @@ what: A weapon of ancient magic that answers only the named Seeker; white when t
 why: To put truth into a mortal's hand, with all the danger that brings.
 how: It turns wrath to power and belief to an edge — truth made steel.
 where: Wherever the Seeker carries it; the title, and the thread through every book.
-essence: the-sword-of-truth.png
+silicon_badge: the-sword-of-truth.png
+carbon_badge: the-sword-of-truth.tiff
 spun: the-sword-of-truth.spun
 credit: the-sword-of-truth.1099
 attribution: ROOT0-ATTRIBUTION-v1.0
@@ -15,6 +16,7 @@ license: MIT
 # The Sword of Truth — an artfully crafted intellect
 
 ![essence of The Sword of Truth](the-sword-of-truth.png)
+<!-- carbon badge (8-bit portrait): the-sword-of-truth.tiff -->
 
 **what —** A weapon of ancient magic that answers only the named Seeker; white when the cut is just, and unable to harm what the wielder truly loves.
 

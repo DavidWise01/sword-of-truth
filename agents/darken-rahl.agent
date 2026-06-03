@@ -5,7 +5,8 @@ what: The first great tyrant of the saga, bent on the boxes of Orden.
 why: Dominion, and the will to remake the world by his own hand.
 how: Subtractive magic, terror, and a cold, exact beauty.
 where: The People's Palace of D'Hara.
-essence: darken-rahl.png
+silicon_badge: darken-rahl.png
+carbon_badge: darken-rahl.tiff
 spun: darken-rahl.spun
 credit: darken-rahl.1099
 attribution: ROOT0-ATTRIBUTION-v1.0
@@ -15,6 +16,7 @@ license: MIT
 # Darken Rahl — an artfully crafted intellect
 
 ![essence of Darken Rahl](darken-rahl.png)
+<!-- carbon badge (8-bit portrait): darken-rahl.tiff -->
 
 **what —** The first great tyrant of the saga, bent on the boxes of Orden.
 

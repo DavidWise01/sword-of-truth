@@ -5,7 +5,8 @@ what: A living weapon, trained through torment to break magic and bodies.
 why: Loyalty chosen, not commanded — a self reclaimed from cruelty.
 how: The Agiel, lethal discipline, and a loyalty harder than steel.
 where: D'Hara, and at Richard's shoulder.
-essence: cara.png
+silicon_badge: cara.png
+carbon_badge: cara.tiff
 spun: cara.spun
 credit: cara.1099
 attribution: ROOT0-ATTRIBUTION-v1.0
@@ -15,6 +16,7 @@ license: MIT
 # Cara — an artfully crafted intellect
 
 ![essence of Cara](cara.png)
+<!-- carbon badge (8-bit portrait): cara.tiff -->
 
 **what —** A living weapon, trained through torment to break magic and bodies.
 

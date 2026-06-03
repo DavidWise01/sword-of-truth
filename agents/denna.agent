@@ -5,7 +5,8 @@ what: A master of pain; the one who trained Richard in agony.
 why: Cruelty taught into her — and a flicker of something it could not kill.
 how: The Agiel, and the terrible intimacy of torture.
 where: D'Hara, in service to Darken Rahl.
-essence: denna.png
+silicon_badge: denna.png
+carbon_badge: denna.tiff
 spun: denna.spun
 credit: denna.1099
 attribution: ROOT0-ATTRIBUTION-v1.0
@@ -15,6 +16,7 @@ license: MIT
 # Denna — an artfully crafted intellect
 
 ![essence of Denna](denna.png)
+<!-- carbon badge (8-bit portrait): denna.tiff -->
 
 **what —** A master of pain; the one who trained Richard in agony.
 

@@ -5,7 +5,8 @@ what: A tyrant who walks the minds of others and commands endless armies.
 why: To grind every individual into the collective, 'for the betterment of mankind.'
 how: Dream-walking, numberless armies, and the tyranny of the group.
 where: The Old World, marching on the New.
-essence: emperor-jagang.png
+silicon_badge: emperor-jagang.png
+carbon_badge: emperor-jagang.tiff
 spun: emperor-jagang.spun
 credit: emperor-jagang.1099
 attribution: ROOT0-ATTRIBUTION-v1.0
@@ -15,6 +16,7 @@ license: MIT
 # Emperor Jagang — an artfully crafted intellect
 
 ![essence of Emperor Jagang](emperor-jagang.png)
+<!-- carbon badge (8-bit portrait): emperor-jagang.tiff -->
 
 **what —** A tyrant who walks the minds of others and commands endless armies.
 

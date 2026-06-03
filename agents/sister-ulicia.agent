@@ -5,7 +5,8 @@ what: A Sister of the Dark who seizes the boxes of Orden.
 why: Power for its own sake — and to slip the Keeper's leash.
 how: Subtractive magic and ruthless ambition.
 where: The Old World; the chase for ultimate power.
-essence: sister-ulicia.png
+silicon_badge: sister-ulicia.png
+carbon_badge: sister-ulicia.tiff
 spun: sister-ulicia.spun
 credit: sister-ulicia.1099
 attribution: ROOT0-ATTRIBUTION-v1.0
@@ -15,6 +16,7 @@ license: MIT
 # Sister Ulicia — an artfully crafted intellect
 
 ![essence of Sister Ulicia](sister-ulicia.png)
+<!-- carbon badge (8-bit portrait): sister-ulicia.tiff -->
 
 **what —** A Sister of the Dark who seizes the boxes of Orden.
 

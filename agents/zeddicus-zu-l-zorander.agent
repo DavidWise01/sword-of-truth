@@ -5,7 +5,8 @@ what: First Wizard of the old guard; trickster-sage and keeper of the Rules.
 why: To guard the world and his grandson, and to teach what truth costs.
 how: Additive magic, cunning, and a frightening willingness to make hard choices.
 where: Hartland, then wherever the war goes.
-essence: zeddicus-zu-l-zorander.png
+silicon_badge: zeddicus-zu-l-zorander.png
+carbon_badge: zeddicus-zu-l-zorander.tiff
 spun: zeddicus-zu-l-zorander.spun
 credit: zeddicus-zu-l-zorander.1099
 attribution: ROOT0-ATTRIBUTION-v1.0
@@ -15,6 +16,7 @@ license: MIT
 # Zeddicus Zu'l Zorander — an artfully crafted intellect
 
 ![essence of Zeddicus Zu'l Zorander](zeddicus-zu-l-zorander.png)
+<!-- carbon badge (8-bit portrait): zeddicus-zu-l-zorander.tiff -->
 
 **what —** First Wizard of the old guard; trickster-sage and keeper of the Rules.
 

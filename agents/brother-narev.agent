@@ -5,7 +5,8 @@ what: Architect of the Order's life-hating philosophy.
 why: To teach that the self is sin and the group is all.
 how: Doctrine, guilt, and the slow strangling of beauty.
 where: The Old World; Jagang's spiritual master.
-essence: brother-narev.png
+silicon_badge: brother-narev.png
+carbon_badge: brother-narev.tiff
 spun: brother-narev.spun
 credit: brother-narev.1099
 attribution: ROOT0-ATTRIBUTION-v1.0
@@ -15,6 +16,7 @@ license: MIT
 # Brother Narev — an artfully crafted intellect
 
 ![essence of Brother Narev](brother-narev.png)
+<!-- carbon badge (8-bit portrait): brother-narev.tiff -->
 
 **what —** Architect of the Order's life-hating philosophy.
 

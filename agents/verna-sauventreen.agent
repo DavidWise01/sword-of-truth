@@ -5,7 +5,8 @@ what: A Sister who keeps faith as her order rots around her.
 why: Duty to the Light and to the young wizards in her charge.
 how: The Han, stubborn integrity, and hard-won leadership.
 where: The Palace of the Prophets; the councils of the war.
-essence: verna-sauventreen.png
+silicon_badge: verna-sauventreen.png
+carbon_badge: verna-sauventreen.tiff
 spun: verna-sauventreen.spun
 credit: verna-sauventreen.1099
 attribution: ROOT0-ATTRIBUTION-v1.0
@@ -15,6 +16,7 @@ license: MIT
 # Verna Sauventreen — an artfully crafted intellect
 
 ![essence of Verna Sauventreen](verna-sauventreen.png)
+<!-- carbon badge (8-bit portrait): verna-sauventreen.tiff -->
 
 **what —** A Sister who keeps faith as her order rots around her.
 

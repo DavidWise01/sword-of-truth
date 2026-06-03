@@ -5,7 +5,8 @@ what: A war wizard, the first in millennia born with both Additive and Subtracti
 why: To defend life, reason, and the freedom to choose — and to keep Kahlan.
 how: By understanding before force; by the Wizard's Rules; and by wrath made righteous in the white of the blade.
 where: From Hartland to the People's Palace of D'Hara, across the New World and the Old.
-essence: richard-rahl.png
+silicon_badge: richard-rahl.png
+carbon_badge: richard-rahl.tiff
 spun: richard-rahl.spun
 credit: richard-rahl.1099
 attribution: ROOT0-ATTRIBUTION-v1.0
@@ -15,6 +16,7 @@ license: MIT
 # Richard Rahl — an artfully crafted intellect
 
 ![essence of Richard Rahl](richard-rahl.png)
+<!-- carbon badge (8-bit portrait): richard-rahl.tiff -->
 
 **what —** A war wizard, the first in millennia born with both Additive and Subtractive gifts; wielder of the Sword of Truth.
 

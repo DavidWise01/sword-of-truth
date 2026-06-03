@@ -5,7 +5,8 @@ what: A Rahl wizard and prophet, long caged by the Sisters.
 why: Prophecy is a burden he would set down — and a weapon he must aim.
 how: Prophecy, Subtractive flashes, and theatrical, dangerous charm.
 where: The Palace of the Prophets, then free across the world.
-essence: nathan-rahl.png
+silicon_badge: nathan-rahl.png
+carbon_badge: nathan-rahl.tiff
 spun: nathan-rahl.spun
 credit: nathan-rahl.1099
 attribution: ROOT0-ATTRIBUTION-v1.0
@@ -15,6 +16,7 @@ license: MIT
 # Nathan Rahl — an artfully crafted intellect
 
 ![essence of Nathan Rahl](nathan-rahl.png)
+<!-- carbon badge (8-bit portrait): nathan-rahl.tiff -->
 
 **what —** A Rahl wizard and prophet, long caged by the Sisters.
 

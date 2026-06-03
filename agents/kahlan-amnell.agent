@@ -5,7 +5,8 @@ what: A Confessor — her touch unmakes a person into absolute, adoring truth.
 why: To serve truth and her people, and to love Richard without destroying him.
 how: The Confessor's power, iron restraint, and a will that does not break.
 where: Aydindril and the Midlands; at Richard's side to the end.
-essence: kahlan-amnell.png
+silicon_badge: kahlan-amnell.png
+carbon_badge: kahlan-amnell.tiff
 spun: kahlan-amnell.spun
 credit: kahlan-amnell.1099
 attribution: ROOT0-ATTRIBUTION-v1.0
@@ -15,6 +16,7 @@ license: MIT
 # Kahlan Amnell — an artfully crafted intellect
 
 ![essence of Kahlan Amnell](kahlan-amnell.png)
+<!-- carbon badge (8-bit portrait): kahlan-amnell.tiff -->
 
 **what —** A Confessor — her touch unmakes a person into absolute, adoring truth.
 
