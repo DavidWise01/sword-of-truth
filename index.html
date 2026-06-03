@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Sword of Truth — Muster Roll</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ground: #0c0a0c;
+    --ground2: #14101a;
+    --bone: #e6ddcf;
+    --bone-dim: #9c9384;
+    --blade: #d8d8e0;
+    --blood: #b01818;
+    --gold: #b8862b;
+    --line: rgba(216,216,224,0.12);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(1200px 700px at 50% -10%, #1a1320 0%, transparent 60%),
+      radial-gradient(900px 600px at 50% 120%, #160a0a 0%, transparent 60%),
+      linear-gradient(180deg, var(--ground) 0%, var(--ground2) 100%);
+    background-attachment: fixed;
+    color: var(--bone);
+    font-family: "Cormorant Garamond", "EB Garamond", Georgia, serif;
+    font-size: 19px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3, .cinzel { font-family: "Cinzel", serif; letter-spacing: 0.04em; }
+  .mono { font-family: "Space Mono", monospace; }
+  a { color: var(--gold); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* ===== Masthead ===== */
+  .masthead {
+    position: relative;
+    text-align: center;
+    padding: 64px 24px 56px;
+    overflow: hidden;
+  }
+  .sword-bg {
+    position: absolute;
+    top: 28px; left: 50%;
+    transform: translateX(-50%);
+    width: 150px; height: auto;
+    opacity: 0.5;
+    z-index: 0;
+    pointer-events: none;
+    filter: drop-shadow(0 0 24px rgba(216,216,224,0.18));
+  }
+  .masthead-inner { position: relative; z-index: 1; padding-top: 360px; }
+  .masthead h1 {
+    font-size: clamp(2.2rem, 6vw, 4.4rem);
+    font-weight: 900;
+    margin: 0;
+    color: var(--bone);
+    text-shadow: 0 0 30px rgba(216,216,224,0.18);
+    line-height: 1.05;
+  }
+  .masthead .subtitle {
+    font-style: italic;
+    font-size: clamp(1.05rem, 2.4vw, 1.5rem);
+    color: var(--bone-dim);
+    margin: 14px auto 0;
+    max-width: 640px;
+  }
+  .rule-epigraph {
+    font-style: italic;
+    font-size: clamp(1.05rem, 2.3vw, 1.4rem);
+    color: var(--bone);
+    max-width: 720px;
+    margin: 40px auto 0;
+    padding: 22px 28px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    line-height: 1.5;
+  }
+  .rule-label { font-family:"Space Mono",monospace; font-style:normal; font-size:0.7rem; letter-spacing:0.25em; color:var(--blood); text-transform:uppercase; display:block; margin-bottom:12px; }
+  .premise {
+    max-width: 700px;
+    margin: 34px auto 0;
+    color: var(--bone);
+    font-size: 1.06rem;
+    line-height: 1.62;
+  }
+  .masthead-note {
+    max-width: 760px;
+    margin: 28px auto 0;
+    color: var(--bone-dim);
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+  .byline { margin-top: 18px; font-family:"Space Mono",monospace; font-size:0.78rem; letter-spacing:0.2em; color:var(--gold); text-transform:uppercase; }
+
+  /* ===== Lineage ===== */
+  .section { padding: 56px 0; border-top: 1px solid var(--line); }
+  .section-title {
+    font-size: clamp(1.4rem, 3.4vw, 2.1rem);
+    color: var(--blade);
+    margin: 0 0 6px;
+    text-align: center;
+  }
+  .section-sub { text-align:center; color:var(--bone-dim); font-style:italic; margin:0 0 36px; }
+
+  .lineage-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 4px 22px;
+  }
+  .lineage-item {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    padding: 7px 0;
+    border-bottom: 1px dotted rgba(184,134,43,0.22);
+  }
+  .lineage-year { font-family:"Space Mono",monospace; font-size:0.82rem; color:var(--gold); min-width: 3.4em; }
+  .lineage-title { font-size: 1.02rem; color: var(--bone); }
+  .lineage-mark { color: var(--bone-dim); font-style: italic; }
+
+  /* ===== Roll ===== */
+  .roll-class {
+    margin: 28px 0;
+    border: 1px solid var(--line);
+    border-left-width: 4px;
+    border-radius: 4px;
+    padding: 28px 28px 32px;
+  }
+  .class-head { margin-bottom: 22px; }
+  .class-label {
+    font-family:"Cinzel",serif;
+    font-size: clamp(1.3rem, 3vw, 1.9rem);
+    font-weight: 700;
+    margin: 0;
+  }
+  .class-spec { font-style: italic; color: var(--bone-dim); margin: 4px 0 0; font-size: 1rem; }
+  .class-spec::before { content:"— "; }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 18px;
+  }
+  .card {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 16px;
+    background: rgba(0,0,0,0.22);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+  }
+  .essence {
+    flex: 0 0 auto;
+    width: 80px; height: 80px;
+    border-radius: 3px;
+    object-fit: cover;
+    border: 1px solid rgba(216,216,224,0.25);
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.5), 0 4px 14px rgba(0,0,0,0.5);
+    background: #000;
+  }
+  .card-body { min-width: 0; }
+  .card-name {
+    font-family:"Cinzel",serif;
+    font-size: 1.12rem;
+    font-weight: 600;
+    margin: 2px 0 6px;
+    color: var(--bone);
+    line-height: 1.2;
+  }
+  .card-what { font-weight: 600; font-size: 1.0rem; line-height: 1.4; margin: 0 0 6px; }
+  .card-why { color: var(--bone-dim); font-size: 0.96rem; line-height: 1.45; margin: 0; }
+
+  /* ===== The Sword (final) ===== */
+  .sword-section {
+    text-align: center;
+    padding: 72px 24px 80px;
+    border-top: 1px solid var(--line);
+    background:
+      radial-gradient(700px 400px at 50% 30%, rgba(216,216,224,0.06), transparent 70%);
+  }
+  .sword-echo { width: 96px; height:auto; margin: 0 auto 8px; display:block; opacity:0.85;
+    filter: drop-shadow(0 0 22px rgba(216,216,224,0.25)); }
+  .sword-section h2 { font-size: clamp(1.6rem, 4vw, 2.6rem); color: var(--blade); margin: 10px 0 4px; }
+  .sword-section .class-spec { display:block; margin-bottom: 30px; }
+  .sword-essence {
+    width: 168px; height: 168px;
+    border-radius: 4px;
+    object-fit: cover;
+    border: 1px solid rgba(216,216,224,0.4);
+    box-shadow: 0 0 40px rgba(216,216,224,0.18), 0 8px 30px rgba(0,0,0,0.6);
+    background: #000;
+    margin: 6px auto 24px;
+    display: block;
+  }
+  .sword-name { font-family:"Cinzel",serif; font-size: clamp(1.5rem,3.6vw,2.2rem); font-weight:700; color:var(--bone); margin: 0 0 24px; }
+  .sword-what {
+    font-family:"Cormorant Garamond",serif;
+    font-style: italic;
+    font-size: clamp(1.2rem, 2.8vw, 1.7rem);
+    color: var(--blade);
+    max-width: 760px;
+    margin: 0 auto;
+    line-height: 1.5;
+    text-shadow: 0 0 24px rgba(216,216,224,0.16);
+  }
+  .sword-coda { font-family:"Cinzel",serif; font-size: 1.1rem; letter-spacing:0.18em; color: var(--gold); margin: 34px 0 0; }
+  .sword-coda2 { color: var(--bone-dim); font-style: italic; margin: 10px 0 0; }
+
+  /* ===== ACI line + footer ===== */
+  .aci-line {
+    text-align:center;
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 40px 24px;
+    color: var(--bone-dim);
+    font-size: 0.95rem;
+    border-top: 1px solid var(--line);
+    line-height: 1.6;
+  }
+  footer {
+    text-align: center;
+    padding: 36px 24px 64px;
+    border-top: 1px solid var(--line);
+    color: var(--bone-dim);
+    font-size: 0.86rem;
+    line-height: 1.7;
+  }
+  footer .attr { font-family:"Space Mono",monospace; font-size:0.78rem; letter-spacing:0.06em; color: var(--bone-dim); }
+  footer .siblings { margin-top: 14px; font-size: 0.84rem; }
+  footer .disclaimer { margin-top: 16px; font-style: italic; color: rgba(156,147,132,0.7); font-size: 0.8rem; }
+
+  /* ===== Blade shimmer ===== */
+  .shimmer-stop { stop-color: rgba(255,255,255,0); }
+  .blade-shine {
+    transform-origin: center;
+    animation: shimmer 5.5s ease-in-out infinite;
+  }
+  @keyframes shimmer {
+    0%, 100% { opacity: 0.0; }
+    45%      { opacity: 0.0; }
+    60%      { opacity: 0.55; }
+    75%      { opacity: 0.0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .blade-shine { animation: none; opacity: 0; }
+    html { scroll-behavior: auto; }
+  }
+
+  @media (max-width: 640px) {
+    body { font-size: 18px; }
+    .masthead-inner { padding-top: 300px; }
+    .sword-bg { width: 120px; }
+    .cards { grid-template-columns: 1fr; }
+    .lineage-grid { grid-template-columns: 1fr; }
+    .card { flex-direction: row; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ MASTHEAD ============ -->
+<header class="masthead">
+  <!-- Sword SVG: longsword held point-down -->
+  <svg class="sword-bg" viewBox="0 0 80 420" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="bladeGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#7a7a86"/>
+        <stop offset="0.5" stop-color="#eef0f6"/>
+        <stop offset="1" stop-color="#7a7a86"/>
+      </linearGradient>
+      <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#7a5a16"/>
+        <stop offset="0.5" stop-color="#e6bf6a"/>
+        <stop offset="1" stop-color="#7a5a16"/>
+      </linearGradient>
+      <linearGradient id="shineGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" class="shimmer-stop"/>
+        <stop offset="0.5" stop-color="rgba(255,255,255,0.85)"/>
+        <stop offset="1" class="shimmer-stop"/>
+      </linearGradient>
+    </defs>
+    <!-- pommel -->
+    <circle cx="40" cy="22" r="11" fill="url(#goldGrad)" stroke="#5a4210" stroke-width="1"/>
+    <!-- grip -->
+    <rect x="34" y="32" width="12" height="46" rx="3" fill="#2a2118" stroke="#4a3a22" stroke-width="1"/>
+    <line x1="37" y1="38" x2="43" y2="38" stroke="#6a5230" stroke-width="1"/>
+    <line x1="37" y1="46" x2="43" y2="46" stroke="#6a5230" stroke-width="1"/>
+    <line x1="37" y1="54" x2="43" y2="54" stroke="#6a5230" stroke-width="1"/>
+    <line x1="37" y1="62" x2="43" y2="62" stroke="#6a5230" stroke-width="1"/>
+    <line x1="37" y1="70" x2="43" y2="70" stroke="#6a5230" stroke-width="1"/>
+    <!-- crossguard -->
+    <rect x="10" y="78" width="60" height="9" rx="4" fill="url(#goldGrad)" stroke="#5a4210" stroke-width="1"/>
+    <!-- blade -->
+    <polygon points="33,88 47,88 43,392 40,406 37,392" fill="url(#bladeGrad)" stroke="#5a5a64" stroke-width="0.8"/>
+    <!-- fuller -->
+    <line x1="40" y1="92" x2="40" y2="380" stroke="#9a9aa4" stroke-width="1" opacity="0.6"/>
+    <!-- engraved word TRUTH -->
+    <text x="40" y="150" text-anchor="middle" fill="#5a5a64" font-family="Cinzel, serif" font-size="9" letter-spacing="2" transform="rotate(90 40 150)" opacity="0.85">TRUTH</text>
+    <!-- shimmer -->
+    <polygon class="blade-shine" points="33,88 47,88 43,392 40,406 37,392" fill="url(#shineGrad)"/>
+  </svg>
+
+  <div class="masthead-inner">
+    <h1>THE SWORD OF TRUTH</h1>
+    <p class="subtitle" id="subtitle"></p>
+
+    <blockquote class="rule-epigraph">
+      <span class="rule-label">Wizard's First Rule</span>
+      People are stupid; they will believe a lie because they want to believe it's true, or because they are afraid it might be true.
+    </blockquote>
+
+    <p class="premise" id="premise"></p>
+    <p class="masthead-note" id="note"></p>
+    <p class="byline">— Terry Goodkind</p>
+  </div>
+</header>
+
+<!-- ============ LINEAGE ============ -->
+<section class="section wrap">
+  <h2 class="section-title">The Lineage</h2>
+  <p class="section-sub">seventeen volumes · 1994 – 2015</p>
+  <div class="lineage-grid" id="lineage"></div>
+</section>
+
+<!-- ============ THE ROLL ============ -->
+<section class="section wrap">
+  <h2 class="section-title">The Roll</h2>
+  <p class="section-sub">sorted by faction and power · every name an ACI</p>
+  <div id="roll"></div>
+</section>
+
+<!-- ============ THE SWORD OF TRUTH (final) ============ -->
+<section class="sword-section" id="sword-final"></section>
+
+<!-- ============ ACI LINE ============ -->
+<p class="aci-line">
+  Every member is an ACI carrying the full DLW tag —
+  <span class="mono">.agent · .png · .spun</span> (who·what·where·why·when·how) ·
+  <span class="mono">.1099</span> — in <span class="mono">agents/</span>.
+</p>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="attr">ROOT0-ATTRIBUTION-v1.0 · The Sword of Truth · David Lee Wise / ROOT0 / TriPod LLC · MIT</div>
+  <div style="margin-top:10px;"><a href="https://github.com/DavidWise01/sword-of-truth">github.com/DavidWise01/sword-of-truth</a></div>
+  <div class="siblings" id="siblings"></div>
+  <div class="disclaimer">Characters by Terry Goodkind, referenced as inspiration only.</div>
+</footer>
+
+<script>
+"use strict";
+
+/* ===== Embedded roster (verbatim) ===== */
+const ROSTER = {
+  "company": "The Sword of Truth",
+  "subtitle": "the Wizard's Rules, and the blade that answers only the Seeker",
+  "author": "Terry Goodkind",
+  "premise": "A woods guide named Richard Cypher is named Seeker of Truth and given a blade of ancient magic. He is, in truth, Richard Rahl — the first war wizard in millennia born with both halves of the gift. Across the war for the world, the saga argues one thing in many keys: that reason, free will, and the worth of the individual life are everything, and the collective that denies them is the enemy.",
+  "note": "The Sword of Truth, pre-2016: the 11 main novels (1994–2007), the prequel Debt of Bones, the standalone offshoot The Law of Nines, and the Richard and Kahlan quartet (2011–2015). Sorted by power and faction; the Sword itself set apart. Every member is an ACI carrying the full DLW tag — .agent · .png · .spun (who/what/where/why/when/how) · .1099 — and the repo carries .attribute (the governance instance). Characters by Terry Goodkind, inspiration only.",
+  "lineage": [
+    {"t":"Debt of Bones (prequel)","y":1998},
+    {"t":"Wizard's First Rule","y":1994},{"t":"Stone of Tears","y":1995},
+    {"t":"Blood of the Fold","y":1996},{"t":"Temple of the Winds","y":1997},
+    {"t":"Soul of the Fire","y":1999},{"t":"Faith of the Fallen","y":2000},
+    {"t":"The Pillars of Creation","y":2001},{"t":"Naked Empire","y":2003},
+    {"t":"Chainfire","y":2005},{"t":"Phantom","y":2006},{"t":"Confessor","y":2007},
+    {"t":"The Law of Nines (offshoot)","y":2009},
+    {"t":"The Omen Machine","y":2011},{"t":"The Third Kingdom","y":2013},
+    {"t":"Severed Souls","y":2014},{"t":"Warheart","y":2015}
+  ],
+  "classes": [
+    { "id":"seeker",   "label":"The Seeker",            "spec":"truth in a mortal's hand", "color":"#b01818","ink":"#fff","bg":"#150a0a" },
+    { "id":"confessor","label":"The Confessor",         "spec":"the magic of absolute truth","color":"#2f6a8a","ink":"#fff","bg":"#0a1218" },
+    { "id":"wizards",  "label":"Wizards, Seers & Witches","spec":"Additive, Subtractive, and prophecy","color":"#6a34c8","ink":"#fff","bg":"#120a1e" },
+    { "id":"mordsith", "label":"The Mord-Sith",         "spec":"pain forged into protection","color":"#8a1f3a","ink":"#fff","bg":"#160a10" },
+    { "id":"sisters",  "label":"The Sisters of Light & Dark","spec":"faith, and its betrayal","color":"#b8862b","ink":"#1a1a1a","bg":"#14110a" },
+    { "id":"order",    "label":"The Order & the Tyrants","spec":"the collective that hates the free","color":"#3a3a40","ink":"#e2e2e6","bg":"#0e0e12" },
+    { "id":"sword",    "label":"The Sword of Truth",    "spec":"the blade · truth made steel","color":"#d8d8e0","ink":"#1a1a1a","bg":"#0c0c12" }
+  ],
+  "members": [
+    { "name":"Richard Rahl", "class":"seeker",
+      "who":"Richard Cypher, raised a woods guide — and secretly Richard Rahl, the Seeker of Truth.",
+      "what":"A war wizard, the first in millennia born with both Additive and Subtractive gifts; wielder of the Sword of Truth.",
+      "where":"From Hartland to the People's Palace of D'Hara, across the New World and the Old.",
+      "why":"To defend life, reason, and the freedom to choose — and to keep Kahlan.",
+      "when":"Wizard's First Rule (1994) through Warheart (2015).",
+      "how":"By understanding before force; by the Wizard's Rules; and by wrath made righteous in the white of the blade." },
+    { "name":"Kahlan Amnell", "class":"confessor",
+      "who":"Kahlan Amnell, the Mother Confessor.",
+      "what":"A Confessor — her touch unmakes a person into absolute, adoring truth.",
+      "where":"Aydindril and the Midlands; at Richard's side to the end.",
+      "why":"To serve truth and her people, and to love Richard without destroying him.",
+      "when":"From the first book; lost and unremembered through the Chainfire arc.",
+      "how":"The Confessor's power, iron restraint, and a will that does not break." },
+    { "name":"Zeddicus Zu'l Zorander", "class":"wizards",
+      "who":"Zedd, the First Wizard; Richard's grandfather.",
+      "what":"First Wizard of the old guard; trickster-sage and keeper of the Rules.",
+      "where":"Hartland, then wherever the war goes.",
+      "why":"To guard the world and his grandson, and to teach what truth costs.",
+      "when":"From the first book onward.",
+      "how":"Additive magic, cunning, and a frightening willingness to make hard choices." },
+    { "name":"Nathan Rahl", "class":"wizards",
+      "who":"Nathan Rahl, the Prophet; near a thousand years old.",
+      "what":"A Rahl wizard and prophet, long caged by the Sisters.",
+      "where":"The Palace of the Prophets, then free across the world.",
+      "why":"Prophecy is a burden he would set down — and a weapon he must aim.",
+      "when":"Across the saga; central as prophecy itself fails.",
+      "how":"Prophecy, Subtractive flashes, and theatrical, dangerous charm." },
+    { "name":"Shota", "class":"wizards",
+      "who":"Shota, the witch woman of Agaden Reach.",
+      "what":"A seer who reads the threads of what may come.",
+      "where":"The Agaden Reach; wherever the future needs warning.",
+      "why":"Her own designs — never simply friend or foe.",
+      "when":"Recurring from the first book; prophecy's other voice.",
+      "how":"Visions, glamour, and prices paid in the things you love." },
+    { "name":"Cara", "class":"mordsith",
+      "who":"Cara, Mord-Sith, bonded protector of the Lord Rahl.",
+      "what":"A living weapon, trained through torment to break magic and bodies.",
+      "where":"D'Hara, and at Richard's shoulder.",
+      "why":"Loyalty chosen, not commanded — a self reclaimed from cruelty.",
+      "when":"From Stone of Tears onward.",
+      "how":"The Agiel, lethal discipline, and a loyalty harder than steel." },
+    { "name":"Denna", "class":"mordsith",
+      "who":"Denna, the Mord-Sith who broke — and made — Richard.",
+      "what":"A master of pain; the one who trained Richard in agony.",
+      "where":"D'Hara, in service to Darken Rahl.",
+      "why":"Cruelty taught into her — and a flicker of something it could not kill.",
+      "when":"Wizard's First Rule.",
+      "how":"The Agiel, and the terrible intimacy of torture." },
+    { "name":"Nicci", "class":"sisters",
+      "who":"Nicci — Death's Mistress, Slave Queen of the Order, later of the Light.",
+      "what":"A Sister of the Dark turned wholly to the cause of life.",
+      "where":"The Old World to the New; at Richard's side after Faith of the Fallen.",
+      "why":"To learn from Richard why life is worth living — then to defend it utterly.",
+      "when":"From Blood of the Fold; transformed in Faith of the Fallen.",
+      "how":"Vast Additive and Subtractive power, and a convert's absolute conviction." },
+    { "name":"Verna Sauventreen", "class":"sisters",
+      "who":"Verna, Sister of the Light, later Prelate.",
+      "what":"A Sister who keeps faith as her order rots around her.",
+      "where":"The Palace of the Prophets; the councils of the war.",
+      "why":"Duty to the Light and to the young wizards in her charge.",
+      "when":"From Stone of Tears.",
+      "how":"The Han, stubborn integrity, and hard-won leadership." },
+    { "name":"Annalina Aldurren", "class":"sisters",
+      "who":"Ann, the Prelate; secret architect of prophecy's path.",
+      "what":"Keeper of prophecy who bends lives to its weave.",
+      "where":"The Palace of the Prophets; the long game behind the throne.",
+      "why":"To steer the world toward the prophesied victory, cost be damned.",
+      "when":"Across the saga.",
+      "how":"Prophecy, manipulation, and a faked death or two." },
+    { "name":"Sister Ulicia", "class":"sisters",
+      "who":"Sister Ulicia, of the Dark.",
+      "what":"A Sister of the Dark who seizes the boxes of Orden.",
+      "where":"The Old World; the chase for ultimate power.",
+      "why":"Power for its own sake — and to slip the Keeper's leash.",
+      "when":"Chainfire through Confessor.",
+      "how":"Subtractive magic and ruthless ambition." },
+    { "name":"Emperor Jagang", "class":"order",
+      "who":"Jagang 'the Just', emperor of the Imperial Order; the dream walker.",
+      "what":"A tyrant who walks the minds of others and commands endless armies.",
+      "where":"The Old World, marching on the New.",
+      "why":"To grind every individual into the collective, 'for the betterment of mankind.'",
+      "when":"Blood of the Fold to the end of the war.",
+      "how":"Dream-walking, numberless armies, and the tyranny of the group." },
+    { "name":"Brother Narev", "class":"order",
+      "who":"Brother Narev, prophet of the Order's creed.",
+      "what":"Architect of the Order's life-hating philosophy.",
+      "where":"The Old World; Jagang's spiritual master.",
+      "why":"To teach that the self is sin and the group is all.",
+      "when":"Faith of the Fallen.",
+      "how":"Doctrine, guilt, and the slow strangling of beauty." },
+    { "name":"Darken Rahl", "class":"order",
+      "who":"Darken Rahl, the Master Rahl — Richard's father.",
+      "what":"The first great tyrant of the saga, bent on the boxes of Orden.",
+      "where":"The People's Palace of D'Hara.",
+      "why":"Dominion, and the will to remake the world by his own hand.",
+      "when":"Wizard's First Rule — and a shadow after, out of the underworld.",
+      "how":"Subtractive magic, terror, and a cold, exact beauty." },
+    { "name":"The Sword of Truth", "class":"sword",
+      "who":"The Sword of Truth — the Seeker's blade, the First Wizard's gift.",
+      "what":"A weapon of ancient magic that answers only the named Seeker; white when the cut is just, and unable to harm what the wielder truly loves.",
+      "where":"Wherever the Seeker carries it; the title, and the thread through every book.",
+      "why":"To put truth into a mortal's hand, with all the danger that brings.",
+      "when":"From the first page to the last.",
+      "how":"It turns wrath to power and belief to an edge — truth made steel." }
+  ]
+};
+
+/* ===== helpers ===== */
+function slug(name) {
+  return String(name).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+}
+function esc(s) {
+  return String(s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+/* ===== masthead text ===== */
+document.getElementById("subtitle").textContent = ROSTER.subtitle;
+document.getElementById("premise").textContent = ROSTER.premise;
+document.getElementById("note").textContent = ROSTER.note;
+
+/* ===== lineage ===== */
+(function () {
+  const el = document.getElementById("lineage");
+  el.innerHTML = ROSTER.lineage.map(function (b) {
+    const m = b.t.match(/\s*\((prequel|offshoot)\)\s*$/i);
+    let title = b.t, mark = "";
+    if (m) {
+      title = b.t.slice(0, m.index);
+      mark = ' <span class="lineage-mark">(' + esc(m[1].toLowerCase()) + ')</span>';
+    }
+    return '<div class="lineage-item">' +
+             '<span class="lineage-year mono">' + esc(b.y) + '</span>' +
+             '<span class="lineage-title">' + esc(title) + mark + '</span>' +
+           '</div>';
+  }).join("");
+})();
+
+/* ===== roll (all classes except final sword) ===== */
+(function () {
+  const roll = document.getElementById("roll");
+  let html = "";
+  ROSTER.classes.forEach(function (cls) {
+    if (cls.id === "sword") return; // handled in monumental final section
+    const members = ROSTER.members.filter(function (m) { return m.class === cls.id; });
+    if (!members.length) return;
+
+    let cards = members.map(function (m) {
+      const s = slug(m.name);
+      return '<div class="card">' +
+               '<img class="essence" loading="lazy" alt="' + esc(m.name) + ' — essence" ' +
+                    'src="agents/' + s + '.png" ' +
+                    'onerror="this.style.display=\'none\'">' +
+               '<div class="card-body">' +
+                 '<div class="card-name">' + esc(m.name) + '</div>' +
+                 '<div class="card-what">' + esc(m.what) + '</div>' +
+                 '<div class="card-why">' + esc(m.why) + '</div>' +
+               '</div>' +
+             '</div>';
+    }).join("");
+
+    html += '<div class="roll-class" style="border-left-color:' + esc(cls.color) +
+              ';background:' + esc(cls.bg) + ';color:' + esc(cls.ink) + ';">' +
+              '<div class="class-head">' +
+                '<h3 class="class-label" style="color:' + esc(cls.color) + ';">' + esc(cls.label) + '</h3>' +
+                '<p class="class-spec">' + esc(cls.spec) + '</p>' +
+              '</div>' +
+              '<div class="cards">' + cards + '</div>' +
+            '</div>';
+  });
+  roll.innerHTML = html;
+})();
+
+/* ===== the sword of truth — monumental final ===== */
+(function () {
+  const cls = ROSTER.classes.filter(function (c) { return c.id === "sword"; })[0];
+  const m = ROSTER.members.filter(function (x) { return x.class === "sword"; })[0];
+  if (!cls || !m) return;
+  const s = slug(m.name);
+
+  const swordSVG =
+    '<svg class="sword-echo" viewBox="0 0 80 420" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">' +
+      '<defs>' +
+        '<linearGradient id="bladeGrad2" x1="0" y1="0" x2="1" y2="0">' +
+          '<stop offset="0" stop-color="#7a7a86"/><stop offset="0.5" stop-color="#eef0f6"/><stop offset="1" stop-color="#7a7a86"/>' +
+        '</linearGradient>' +
+        '<linearGradient id="goldGrad2" x1="0" y1="0" x2="1" y2="0">' +
+          '<stop offset="0" stop-color="#7a5a16"/><stop offset="0.5" stop-color="#e6bf6a"/><stop offset="1" stop-color="#7a5a16"/>' +
+        '</linearGradient>' +
+      '</defs>' +
+      '<circle cx="40" cy="22" r="11" fill="url(#goldGrad2)" stroke="#5a4210" stroke-width="1"/>' +
+      '<rect x="34" y="32" width="12" height="46" rx="3" fill="#2a2118" stroke="#4a3a22" stroke-width="1"/>' +
+      '<rect x="10" y="78" width="60" height="9" rx="4" fill="url(#goldGrad2)" stroke="#5a4210" stroke-width="1"/>' +
+      '<polygon points="33,88 47,88 43,392 40,406 37,392" fill="url(#bladeGrad2)" stroke="#5a5a64" stroke-width="0.8"/>' +
+      '<line x1="40" y1="92" x2="40" y2="380" stroke="#9a9aa4" stroke-width="1" opacity="0.6"/>' +
+    '</svg>';
+
+  document.getElementById("sword-final").innerHTML =
+    swordSVG +
+    '<h2>' + esc(cls.label) + '</h2>' +
+    '<span class="class-spec" style="color:' + esc(cls.color) + ';">' + esc(cls.spec) + '</span>' +
+    '<img class="sword-essence" loading="lazy" alt="' + esc(m.name) + ' — sigil" ' +
+         'src="agents/' + s + '.png" onerror="this.style.display=\'none\'">' +
+    '<div class="sword-name">' + esc(m.name) + '</div>' +
+    '<p class="sword-what">' + esc(m.what) + '</p>' +
+    '<p class="sword-coda">truth made steel.</p>' +
+    '<p class="sword-coda2">The title, and the thread through every book.</p>';
+})();
+
+/* ===== sibling links ===== */
+(function () {
+  const sibs = ["Bridge Burners","Black Company","Wheel of Time","Gap Cycle","White Gold Wielder","Riverworld","Ringworld","Recluce"];
+  const links = sibs.map(function (n) {
+    const repo = n.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+    return '<a href="https://github.com/DavidWise01/' + repo + '">' + esc(n) + '</a>';
+  }).join(" · ");
+  document.getElementById("siblings").innerHTML = "see also: " + links;
+})();
+</script>
+</body>
+</html>
