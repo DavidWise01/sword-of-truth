@@ -1,0 +1,9 @@
+ROOT0-DLW-CHAIN-v1
+index : 953
+slug  : sword-of-truth
+seal  : 41bab14483a8648dd9d9b6e47162f3629ad6e82d5d569d899edd5201cf5594a8
+prev  : c9f0a0af32540024cc27af252f8e8e16c63792ccdb76afd3089ae64956742080
+link  : 5a357265290e5689aff631e80f614a42d010f337e173c79a5cb46670326e5385
+head  : 3447d3a0533aaf1e29a8bdc67a9774884fb3ae9dbc8a17064b7a008ca3c4ec90
+
+— the tether: link = sha256(index|slug|seal|prev). the chain head commits to the whole corpus.
